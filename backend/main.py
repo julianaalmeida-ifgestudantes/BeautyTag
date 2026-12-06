@@ -29,7 +29,19 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+def verificar_acesso(
+    x_admin_key: str = Header(default="")
+):
+    chave = os.getenv("ADMIN_KEY")
 
+    if not chave or not compare_digest(
+        x_admin_key.encode("utf-8"),
+        chave.encode("utf-8")
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Acesso não autorizado"
+        )
 class Produto(BaseModel):
     nome: str = Field(min_length=1, max_length=200)
     descricao: str = Field(min_length=1, max_length=2000)
@@ -60,7 +72,10 @@ def obter_produtos():
     return listar_produtos()
 
 
-@app.post("/gerar-tags")
+@app.post(
+    "/gerar-tags",
+    dependencies=[Depends(verificar_acesso)]
+)
 def gerar_tags_produto(produto: Produto):
     return {
         "tags": gerar_tags(
@@ -71,7 +86,11 @@ def gerar_tags_produto(produto: Produto):
     }
 
 
-@app.post("/produtos", status_code=201)
+@app.post(
+    "/produtos",
+    status_code=201,
+    dependencies=[Depends(verificar_acesso)]
+)
 def adicionar_produto(produto: Produto):
     tags = gerar_tags(
         produto.nome,
@@ -108,7 +127,10 @@ def obter_tags():
     return tabela_hash.listar_tags()
 
 
-@app.delete("/produtos/{produto_id}")
+@app.delete(
+    "/produtos/{produto_id}",
+    dependencies=[Depends(verificar_acesso)]
+)
 def remover_produto(produto_id: int):
     resultado = excluir_produto(produto_id)
 
