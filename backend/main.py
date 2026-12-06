@@ -1,6 +1,7 @@
 import os
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends, Header
+from secrets import compare_digest
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
