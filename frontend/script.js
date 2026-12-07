@@ -1,7 +1,14 @@
 
 // BEAUTYTAG - INTEGRAÇÃO COM A API
 
-const API_URL = "https://beautytag.onrender.com";
+// Identificação automática do ambiente
+const AMBIENTE_LOCAL =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
+const API_URL = AMBIENTE_LOCAL
+    ? "http://127.0.0.1:8000"
+    : "https://beautytag.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
