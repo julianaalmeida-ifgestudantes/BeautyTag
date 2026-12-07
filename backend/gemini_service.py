@@ -162,9 +162,9 @@ def normalizar_tags(tags):
         if quantidade == 8:
             break
 
-    if quantidade < 5:
+       if quantidade == 0:
         raise ValueError(
-            "A IA retornou menos de 5 tags válidas."
+            "A IA não retornou nenhuma tag válida."
         )
 
     return resultado[:quantidade]
