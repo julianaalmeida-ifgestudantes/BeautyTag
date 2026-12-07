@@ -124,6 +124,7 @@ def gerar_tags_ollama(prompt):
 # NORMALIZAÇÃO DAS TAGS
 # ========================================
 
+
 def normalizar_tags(tags):
 
     if not isinstance(tags, list):
@@ -132,7 +133,6 @@ def normalizar_tags(tags):
         )
 
     resultado = [None] * 8
-
     quantidade = 0
 
     for tag in tags:
@@ -154,20 +154,19 @@ def normalizar_tags(tags):
                 break
 
         if not duplicada:
-
             resultado[quantidade] = tag
-
             quantidade += 1
 
         if quantidade == 8:
             break
 
-       if quantidade == 0:
+    if quantidade == 0:
         raise ValueError(
             "A IA não retornou nenhuma tag válida."
         )
 
     return resultado[:quantidade]
+
 
 
 # ========================================
