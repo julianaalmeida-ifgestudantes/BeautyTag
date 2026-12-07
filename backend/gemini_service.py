@@ -1,3 +1,4 @@
+
 # Integração com Gemini e Ollama
 
 import os
@@ -96,9 +97,9 @@ def gerar_tags_ollama(prompt):
             }
         },
         "options": {
-    "temperature": 0.2,
-    "num_predict": 256
-                    }
+            "temperature": 0.2,
+            "num_predict": 256
+        }
     }
 
     requisicao = Request(
@@ -110,7 +111,7 @@ def gerar_tags_ollama(prompt):
         method="POST"
     )
 
-   with urlopen(requisicao, timeout=300) as resposta:
+    with urlopen(requisicao, timeout=300) as resposta:
 
         resultado = json.loads(
             resposta.read().decode("utf-8")
