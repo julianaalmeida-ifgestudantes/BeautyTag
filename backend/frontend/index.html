@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BeautyTag - Catálogo inteligente de cosméticos e perfumaria.">
+    <title>BeautyTag | Beleza Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container navegacao">
+            <a href="index.html" class="logo">
+                Beauty<span>Tag</span>
+            </a>
+
+            <button id="btn-admin" class="btn-admin">
+                Área administrativa
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <span class="destaque">BELEZA E TECNOLOGIA</span>
+
+                <h1>Descubra sua beleza</h1>
+
+                <p>
+                    Encontre cosméticos e produtos de perfumaria
+                    através de tags inteligentes geradas por IA.
+                </p>
+
+                <form id="form-busca" class="busca">
+                    <input
+                        type="search"
+                        id="campo-busca"
+                        placeholder="Ex.: pele oleosa, hidratante, perfume..."
+                        aria-label="Pesquisar por tag"
+                        required
+                    >
+
+                    <button type="submit">Pesquisar</button>
+                </form>
+
+                <div id="tags-populares" class="tags-populares"></div>
+            </div>
+        </section>
+
+        <section class="container catalogo">
+
+            <div class="titulo-catalogo">
+                <div>
+                    <h2>Catálogo de produtos</h2>
+                    <p id="contador-produtos">Carregando produtos...</p>
+                </div>
+
+                <button id="btn-limpar" class="btn-secundario">
+                    Ver todos
+                </button>
+            </div>
+
+            <div id="mensagem-catalogo" role="status"></div>
+
+            <div id="lista-produtos" class="lista-produtos"></div>
+
+        </section>
+
+        <section id="painel-admin" class="container painel-admin" hidden>
+
+            <div class="titulo-catalogo">
+                <h2>Área administrativa</h2>
+
+                <button id="btn-fechar-admin" class="btn-secundario">
+                    Fechar
+                </button>
+            </div>
+
+            <p>
+                Cadastre produtos e gere automaticamente suas tags
+                utilizando inteligência artificial.
+            </p>
+
+            <form id="form-produto">
+
+                <label for="admin-key">Senha administrativa</label>
+                <input
+                    type="password"
+                    id="admin-key"
+                    autocomplete="off"
+                    required
+                >
+
+                <label for="nome">Nome do produto</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Ex.: Hidratante Facial"
+                    required
+                >
+
+                <label for="marca">Marca</label>
+                <input
+                    type="text"
+                    id="marca"
+                    placeholder="Ex.: Neutrogena"
+                    required
+                >
+
+                <label for="descricao">Descrição do produto</label>
+                <textarea
+                    id="descricao"
+                    rows="5"
+                    placeholder="Informe as características do produto..."
+                    required
+                ></textarea>
+
+                <div class="acoes-formulario">
+
+                    <button type="button" id="btn-gerar-tags">
+                        Gerar tags com IA
+                    </button>
+
+                    <button type="submit" id="btn-cadastrar">
+                        Cadastrar produto
+                    </button>
+
+                </div>
+
+                <div id="preview-tags" class="preview-tags"></div>
+
+                <div id="mensagem-admin" role="status"></div>
+
+            </form>
+
+        </section>
+
+        <section class="sobre">
+            <div class="container">
+                <h2>Tecnologia por trás da beleza</h2>
+
+                <div class="recursos">
+
+                    <article>
+                        <span>✨</span>
+                        <h3>Inteligência artificial</h3>
+                        <p>
+                            Geração automática de tags a partir
+                            das características dos produtos.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>🔎</span>
+                        <h3>Tabela hash</h3>
+                        <p>
+                            Estrutura de dados utilizada para
+                            localizar produtos por suas tags.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>☁️</span>
+                        <h3>Banco de dados em nuvem</h3>
+                        <p>
+                            Armazenamento de produtos e tags
+                            utilizando o Supabase.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <strong>BeautyTag</strong>
+
+            <p>Projeto acadêmico — Estrutura de Dados I</p>
+
+            <p>Bacharelado em Sistemas de Informação — IFG</p>
+
+            <p>2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
